@@ -4,6 +4,7 @@ const viewerImage = viewer.querySelector('.photo-viewer-image');
 const errorMessage = viewer.querySelector('.photo-error');
 const caption = viewer.querySelector('.photo-caption');
 const counter = viewer.querySelector('.photo-counter');
+const originalLink = viewer.querySelector('.photo-original');
 let currentPhoto = 0;
 
 function showPhoto(index) {
@@ -14,7 +15,9 @@ function showPhoto(index) {
   errorMessage.hidden = true;
   viewerImage.src = link.href;
   viewerImage.alt = image.alt;
-  caption.textContent = `${image.alt} — foto ${currentPhoto + 1} van ${galleryLinks.length}`;
+  originalLink.href = link.href;
+  originalLink.hidden = !link.closest('.floorplans');
+  caption.textContent = `${image.alt} — afbeelding ${currentPhoto + 1} van ${galleryLinks.length}`;
   counter.textContent = `${currentPhoto + 1} / ${galleryLinks.length}`;
 }
 
