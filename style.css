@@ -108,9 +108,26 @@ dd { max-width: 100%; margin: 0; text-align: right; font-weight: 700; overflow-w
 .neighborhood-inner { display: grid; grid-template-columns: minmax(0, .7fr) minmax(0, 1.3fr); gap: 8%; align-items: center; padding-top: 7rem; padding-bottom: 7rem; }
 .neighborhood-copy h2 { max-width: 11ch; }
 .neighborhood-copy p { max-width: 25rem; margin: 1.5rem 0 0; color: var(--muted); font-size: 1.08rem; line-height: 1.75; }
-.neighborhood-map iframe { display: block; width: 100%; height: 26rem; border: 0; background: #dce9d5; }
+.neighborhood-map iframe, .neighborhood-map-canvas { display: block; width: 100%; height: 26rem; border: 0; background: #dce9d5; }
+.neighborhood-map iframe[hidden], .neighborhood-map-canvas[hidden] { display: none; }
 .neighborhood-map p { margin: .6rem 0 0; color: var(--muted); font-size: .75rem; }
 .neighborhood-map p a { text-underline-offset: .15em; }
+.neighborhood-places { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.neighborhood-marker { display: grid; place-items: center; font-size: 19px; }
+.neighborhood-marker span { display: grid; place-items: center; width: 30px; height: 30px; border: 2px solid white; border-radius: 50%; background: #f5f7f1; box-shadow: 0 2px 6px #20332966; }
+.neighborhood-map-canvas--spread .neighborhood-marker--upper-left::before,
+.neighborhood-map-canvas--spread .neighborhood-marker--left::before,
+.neighborhood-map-canvas--spread .neighborhood-marker--right::before,
+.neighborhood-map-canvas--spread .neighborhood-marker--lower-right::before { content: ""; position: absolute; left: 22px; top: 22px; height: 2px; background: #52635a; transform-origin: left center; }
+.neighborhood-map-canvas--spread .neighborhood-marker--upper-left::before { width: 23px; transform: rotate(-135deg); }
+.neighborhood-map-canvas--spread .neighborhood-marker--left::before { width: 19px; transform: rotate(162deg); }
+.neighborhood-map-canvas--spread .neighborhood-marker--right::before { width: 22px; transform: rotate(-27deg); }
+.neighborhood-map-canvas--spread .neighborhood-marker--lower-right::before { width: 24px; transform: rotate(42deg); }
+.neighborhood-map-canvas--spread .neighborhood-marker--upper-left span { transform: translate(-16px, -16px); }
+.neighborhood-map-canvas--spread .neighborhood-marker--left span { transform: translate(-18px, 6px); }
+.neighborhood-map-canvas--spread .neighborhood-marker--right span { transform: translate(20px, -10px); }
+.neighborhood-map-canvas--spread .neighborhood-marker--lower-right span { transform: translate(18px, 16px); }
+.neighborhood-map-canvas .leaflet-control-attribution { font-size: 11px; }
 .visit { display: flex; justify-content: space-between; align-items: end; gap: 3rem; padding-top: 7rem; padding-bottom: 7rem; }
 .visit h2 { max-width: 13ch; }
 .visit p { margin: 1.5rem 0 0; }
@@ -137,7 +154,7 @@ dd { max-width: 100%; margin: 0; text-align: right; font-weight: 700; overflow-w
   .facts .fact-living { grid-column: 1 / -1; padding-left: 0; }
   .section-wrap { padding-left: 6%; padding-right: 6%; }
   .intro, .features-inner, .neighborhood-inner { grid-template-columns: minmax(0, 1fr); gap: 2rem; padding-top: 5rem; padding-bottom: 5rem; }
-  .neighborhood-map iframe { height: min(22rem, 65vh); }
+  .neighborhood-map iframe, .neighborhood-map-canvas { height: min(22rem, 65vh); }
   .gallery { padding-top: 5rem; padding-bottom: 5rem; }
   .gallery-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .visit { align-items: flex-start; flex-direction: column; padding-top: 5rem; padding-bottom: 5rem; }

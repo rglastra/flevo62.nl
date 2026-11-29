@@ -68,8 +68,11 @@
     window.plausible=window.plausible||function(){(plausible.q=plausible.q||[]).push(arguments)},plausible.init=plausible.init||function(i){plausible.o=i||{}};
     plausible.init()
   </script>
-  <link rel="stylesheet" href="style.css?v=map-1">
+  <link id="leaflet-css" rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.css" integrity="sha384-sHL9NAb7lN7rfvG5lfHpm643Xkcjzp4jFvuavGOndn6pjVqS6ny56CAt3nsEVT4H" crossorigin="anonymous">
+  <link rel="stylesheet" href="style.css?v=map-places-1">
   <script src="gallery.js?v=swipe-1" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.js" integrity="sha384-cxOPjt7s7Iz04uaHJceBmS+qpjv2JkIHNVcuOrM+YHwZOmJGBXI00mdUXEq65HTH" crossorigin="anonymous" defer></script>
+  <script src="neighborhood-map.js?v=1" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#inhoud">Direct naar de inhoud</a>
@@ -203,12 +206,25 @@
       <div class="section-wrap neighborhood-inner">
         <div class="neighborhood-copy">
           <h2 id="neighborhood-title">Hier ligt <em>Flevo 62.</em></h2>
-          <p>Winkelcentrum De Drait heeft onder meer een Jumbo, Lidl, slager, drogist en apotheek.</p>
-          <p>In de wijk liggen meerdere basisscholen, waaronder De Voorde, De Meander en montessorischool De Plotter. Voor ontspanning zijn er het Slingepark, speelvelden en sporthal De Drait.</p>
+          <p>Winkelcentrum De Drait heeft meerdere supermarkten en diverse andere winkels.</p>
+          <p>In de wijk liggen meerdere basisscholen, waaronder PCBO De Voorde, OBS De Meander en Montessorischool De Plotter. Wandel in het Slingepark of ontdek het skatepark, de speelvelden en sporthal De Drait.</p>
           <a class="text-link" href="https://www.google.com/maps/dir/?api=1&amp;destination=Flevo+62%2C+9204+JP+Drachten">Bekijk de route <span aria-hidden="true">↗</span></a>
         </div>
         <div class="neighborhood-map">
-          <iframe title="Kaart met de ligging van Flevo 62 in Drachten" src="https://www.openstreetmap.org/export/embed.html?bbox=6.0610%2C53.0984%2C6.0790%2C53.1045&amp;layer=mapnik&amp;marker=53.10146062%2C6.06993752" loading="lazy" referrerpolicy="no-referrer"></iframe>
+          <div class="neighborhood-map-canvas" id="neighborhood-map" aria-label="Kaart van Flevo 62 en voorzieningen in De Drait" hidden></div>
+          <iframe class="neighborhood-map-fallback" title="Kaart met de ligging van Flevo 62 in Drachten" src="https://www.openstreetmap.org/export/embed.html?bbox=6.0610%2C53.0984%2C6.0790%2C53.1045&amp;layer=mapnik&amp;marker=53.10146062%2C6.06993752" loading="lazy" referrerpolicy="no-referrer"></iframe>
+          <p class="neighborhood-map-status" role="status" hidden></p>
+          <noscript><p>Voorzieningen op de kaart bekijken kan met JavaScript.</p></noscript>
+          <ul class="neighborhood-places" aria-label="Plekken in de buurt">
+            <li data-lat="53.10146062" data-lon="6.06993752" data-icon="🏡">Flevo 62</li>
+            <li data-lat="53.0986473" data-lon="6.0740732" data-icon="🛒" data-offset="right">Winkelcentrum De Drait</li>
+            <li data-lat="53.09948516" data-lon="6.07296211" data-icon="🏫" data-offset="upper-left">PCBO De Voorde</li>
+            <li data-lat="53.09877409" data-lon="6.07289209" data-icon="🏫" data-offset="left">OBS De Meander</li>
+            <li data-lat="53.09753744" data-lon="6.06750076" data-icon="🏫">Montessorischool De Plotter</li>
+            <li data-lat="53.1034504" data-lon="6.0752534" data-icon="🌳">Wandelgebied Slingepark</li>
+            <li data-lat="53.1034" data-lon="6.07923" data-icon="🛹">Skatepark Slingepark</li>
+            <li data-lat="53.09807856" data-lon="6.0738263" data-icon="⚽" data-offset="lower-right">Sporthal De Drait</li>
+          </ul>
           <p><a href="https://www.openstreetmap.org/?mlat=53.10146062&amp;mlon=6.06993752#map=16/53.10146062/6.06993752">Bekijk grotere kaart</a> · Kaart: <a href="https://www.openstreetmap.org/copyright">© OpenStreetMap-bijdragers</a></p>
         </div>
       </div>
