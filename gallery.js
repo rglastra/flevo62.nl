@@ -22,6 +22,8 @@ function showPhoto(index) {
 }
 
 if (typeof viewer.showModal === 'function') {
+  let swipeStart = null;
+
   viewerImage.addEventListener('error', () => {
     viewerImage.hidden = true;
     errorMessage.hidden = false;
@@ -38,6 +40,25 @@ if (typeof viewer.showModal === 'function') {
   viewer.querySelector('.photo-close').addEventListener('click', () => viewer.close());
   viewer.querySelector('.photo-prev').addEventListener('click', () => showPhoto(currentPhoto - 1));
   viewer.querySelector('.photo-next').addEventListener('click', () => showPhoto(currentPhoto + 1));
+  viewer.addEventListener('pointerdown', event => {
+    if (event.pointerType !== 'touch') return;
+    if (!event.isPrimary || !event.target.closest('.photo-stage') || event.target.closest('button') || window.visualViewport?.scale > 1) {
+      swipeStart = null;
+      return;
+    }
+    swipeStart = { id: event.pointerId, x: event.clientX, y: event.clientY };
+  });
+  viewer.addEventListener('pointerup', event => {
+    if (!swipeStart || event.pointerId !== swipeStart.id) return;
+    const dx = event.clientX - swipeStart.x;
+    const dy = event.clientY - swipeStart.y;
+    swipeStart = null;
+    if (Math.abs(dx) >= 50 && Math.abs(dx) > Math.abs(dy) * 1.5) {
+      showPhoto(currentPhoto + (dx < 0 ? 1 : -1));
+    }
+  });
+  viewer.addEventListener('pointercancel', () => { swipeStart = null; });
+  viewer.addEventListener('close', () => { swipeStart = null; });
   viewer.addEventListener('keydown', event => {
     if (event.key === 'ArrowLeft') {
       event.preventDefault();
