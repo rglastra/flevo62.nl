@@ -52,8 +52,7 @@ h1 em, h2 em { font-family: Georgia, serif; font-weight: 400; letter-spacing: -.
 .facts strong { font-family: Manrope, sans-serif; font-size: clamp(1.7rem, 2.6vw, 2.7rem); letter-spacing: -.04em; }
 .facts small { font-size: .55em; }
 .facts span { font-size: .85rem; color: var(--muted); }
-.facts .energy-link { align-self: flex-start; margin-top: .25rem; font-size: .8rem; font-weight: 700; text-underline-offset: .2em; }
-.facts .energy-link span { color: inherit; }
+.facts .energy-link { align-self: flex-start; text-underline-offset: .15em; }
 .section-wrap { max-width: 1440px; margin: 0 auto; padding-left: 5%; padding-right: 5%; }
 .intro { padding-top: 8rem; padding-bottom: 8rem; display: grid; grid-template-columns: 1fr 1fr; gap: 8%; }
 h2 { font-size: clamp(2.4rem, 4.3vw, 4.5rem); margin: 0; }
