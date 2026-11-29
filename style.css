@@ -46,13 +46,13 @@ h1 em, h2 em { font-family: Georgia, serif; font-weight: 400; letter-spacing: -.
 .hero-image { position: relative; min-height: 450px; }
 .hero-image img { width: 100%; height: 100%; position: absolute; inset: 0; object-position: center; }
 .image-caption { position: absolute; bottom: 0; left: 0; right: 0; display: flex; justify-content: space-between; gap: 1rem; padding: 2.5rem 2rem 1.3rem; color: white; font-size: .8rem; font-weight: 600; background: linear-gradient(transparent, rgba(20, 33, 25, .75)); }
-.facts { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); padding: 2.5rem 5%; background: #e8eee4; }
+.facts { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); padding: 2.5rem 5%; background: #e8eee4; }
 .facts div { display: flex; flex-direction: column; gap: .4rem; min-width: 0; padding: 0 2rem; border-right: 1px solid #c9d6c6; overflow-wrap: anywhere; }
 .facts div:first-child { padding-left: 0; }
-.facts div:last-child { border: 0; }
+.facts div:nth-child(4) { border: 0; }
 .facts strong { font-family: Manrope, sans-serif; font-size: clamp(1.7rem, 2.6vw, 2.7rem); letter-spacing: -.04em; }
-.facts .fact-living { padding-left: 1rem; }
-.facts .fact-living strong { font-size: clamp(1.1rem, 2vw, 1.8rem); }
+.facts .fact-living { grid-column: 1 / -1; margin-top: 1.75rem; padding: 1.5rem 0 0; border: 0; border-top: 1px solid #c9d6c6; }
+.facts .fact-living strong { font-size: clamp(1.35rem, 2vw, 1.8rem); }
 .facts small { font-size: .55em; }
 .facts span { font-size: .85rem; color: var(--muted); }
 .facts .energy-link { align-self: flex-start; text-underline-offset: .15em; }
@@ -127,7 +127,7 @@ dd { max-width: 100%; margin: 0; text-align: right; font-weight: 700; overflow-w
   .facts div { padding-right: 1rem; }
   .facts div:nth-child(2) { border: 0; }
   .facts div:nth-child(3) { padding-left: 0; }
-  .facts div:last-child { grid-column: 1 / -1; padding-left: 0; }
+  .facts .fact-living { margin-top: 0; }
   .section-wrap { padding-left: 6%; padding-right: 6%; }
   .intro, .features-inner { grid-template-columns: minmax(0, 1fr); gap: 2rem; padding-top: 5rem; padding-bottom: 5rem; }
   .gallery { padding-top: 5rem; padding-bottom: 5rem; }
