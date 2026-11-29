@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://flevo62.nl/sitemap.xml
